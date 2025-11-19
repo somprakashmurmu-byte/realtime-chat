@@ -19,7 +19,11 @@ def profile_view(request):
 
 @login_required
 def chat_view(request, chatroom_name='public-chat'):
-    chat_group = get_object_or_404(ChatGroup, group_name=chatroom_name)
+    # Ensure the chat group exists — create it if missing to avoid 404 on home
+    chat_group, created = ChatGroup.objects.get_or_create(
+        group_name=chatroom_name,
+        defaults={'is_private': False}
+    )
     chat_messages = chat_group.chat_messages.all()[:30]
     form = ChatmessageCreateForm()
     
