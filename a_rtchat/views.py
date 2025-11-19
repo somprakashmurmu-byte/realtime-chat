@@ -8,6 +8,15 @@ from django.http import Http404
 from .models import *
 from .forms import *
 
+
+@login_required
+def profile_view(request):
+    """Simple profile page used as the allauth login redirect target."""
+    context = {
+        'user': request.user
+    }
+    return render(request, 'a_rtchat/profile.html', context)
+
 @login_required
 def chat_view(request, chatroom_name='public-chat'):
     chat_group = get_object_or_404(ChatGroup, group_name=chatroom_name)
