@@ -1,0 +1,11 @@
+# Local development files
+local_settings.py
+db.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtualenv
+venv/
+ENV/
